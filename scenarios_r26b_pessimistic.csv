@@ -1,0 +1,3 @@
+Scenario,Campaign,Values__KP__PrEP_Scale_4_Values
+PrEP_90p,campaign_Nyanza_PrEP_202301_pessimistic.json,"[0.0, 0.9, 0.9]"
+PrEP_80p,campaign_Nyanza_PrEP_202301_pessimistic.json,"[0.0, 0.8, 0.8]"

@@ -1,0 +1,137 @@
+{
+  "description": "Integrated PrEP scenarios constructed from existing campaign files.",
+  "scenarios": {
+    "optimistic": {
+      "adherence_risk_base_campaign": "campaign_Nyanza_PrEP_202301_mult_parters_higher_adherence.json",
+      "efficacy_mapping_campaign": "campaign_Nyanza_PrEP_202301_eff_uncertainty_high.json",
+      "scaleup_campaign": "campaign_Nyanza_PrEP_202301_fast.json",
+      "output_file": "campaign_Nyanza_PrEP_202301_optimistic.json",
+      "group_transformation_summary": [
+        {
+          "group_index": 1,
+          "box_duration_days": 93,
+          "original_mean_efficacy": 0.5798253492256048,
+          "updated_mean_efficacy": 0.6242485827511555,
+          "original_min_efficacy": 0.118020529469278,
+          "original_max_efficacy": 0.999040909299553,
+          "updated_min_efficacy": 0.14468330000176033,
+          "updated_max_efficacy": 0.999842805086027,
+          "n_values": 101,
+          "exact_matches": 0,
+          "interpolated_matches": 101
+        },
+        {
+          "group_index": 2,
+          "box_duration_days": 93,
+          "original_mean_efficacy": 0.35103699614851486,
+          "updated_mean_efficacy": 0.3862299561337477,
+          "original_min_efficacy": 0.116942672,
+          "original_max_efficacy": 0.999040909,
+          "updated_min_efficacy": 0.142393809405111,
+          "updated_max_efficacy": 0.999842805086027,
+          "n_values": 101,
+          "exact_matches": 101,
+          "interpolated_matches": 0
+        }
+      ],
+      "validation": {
+        "campaign_name": "Nyanza PrEP integrated optimistic scenario",
+        "n_group_specific_prep_interventions": 2,
+        "n_prep_scaleup_maps": 2,
+        "scaleup_times": [
+          2024,
+          2025,
+          2099
+        ],
+        "scaleup_values_template": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "group_distribution_lengths": [
+          101,
+          101
+        ],
+        "group_distribution_means": [
+          0.6242485827511555,
+          0.3862299561337477
+        ],
+        "group_box_durations": [
+          93,
+          93
+        ]
+      }
+    },
+    "pessimistic": {
+      "adherence_risk_base_campaign": "campaign_Nyanza_PrEP_202301_mult_parters_lower_adherence.json",
+      "efficacy_mapping_campaign": "campaign_Nyanza_PrEP_202301_eff_uncertainty_low.json",
+      "scaleup_campaign": "campaign_Nyanza_PrEP_202301_slow.json",
+      "output_file": "campaign_Nyanza_PrEP_202301_pessimistic.json",
+      "group_transformation_summary": [
+        {
+          "group_index": 1,
+          "box_duration_days": 93,
+          "original_mean_efficacy": 0.35103699614851486,
+          "updated_mean_efficacy": 0.29950922019049675,
+          "original_min_efficacy": 0.116942672,
+          "original_max_efficacy": 0.999040909,
+          "updated_min_efficacy": 0.0858035782276598,
+          "updated_max_efficacy": 0.993930276797956,
+          "n_values": 101,
+          "exact_matches": 101,
+          "interpolated_matches": 0
+        },
+        {
+          "group_index": 2,
+          "box_duration_days": 93,
+          "original_mean_efficacy": 0.5798253492256048,
+          "updated_mean_efficacy": 0.5077902947104629,
+          "original_min_efficacy": 0.118020529469278,
+          "original_max_efficacy": 0.999040909299553,
+          "updated_min_efficacy": 0.08714909150627162,
+          "updated_max_efficacy": 0.993930276797956,
+          "n_values": 101,
+          "exact_matches": 0,
+          "interpolated_matches": 101
+        }
+      ],
+      "validation": {
+        "campaign_name": "Nyanza PrEP integrated pessimistic scenario",
+        "n_group_specific_prep_interventions": 2,
+        "n_prep_scaleup_maps": 2,
+        "scaleup_times": [
+          2024,
+          2031,
+          2099
+        ],
+        "scaleup_values_template": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "group_distribution_lengths": [
+          101,
+          101
+        ],
+        "group_distribution_means": [
+          0.29950922019049675,
+          0.5077902947104629
+        ],
+        "group_box_durations": [
+          93,
+          93
+        ]
+      }
+    }
+  },
+  "input_file_sha256": {
+    "campaign_Nyanza_PrEP_202301.json": "2b633066ce446deee278856f59d603fc8d0d9b31ca0f33c372c3be6d7febc7f9",
+    "campaign_Nyanza_PrEP_202301_eff_uncertainty_high.json": "de8de6b0285700a1cea18b89743db7b44f0b05f367f963ae9919a0a74f72dbd9",
+    "campaign_Nyanza_PrEP_202301_eff_uncertainty_low.json": "c4b814c8d890c4ac9e28f1c88dced85633baed2f58a2e0886e8c18f885000646",
+    "campaign_Nyanza_PrEP_202301_fast.json": "fce5a964cd6ee8870a312b853d832370a9cce7974c01677ef674800c46d62263",
+    "campaign_Nyanza_PrEP_202301_slow.json": "da3ea42fdc1306f8be19427d27c31ccbb0d2b42419f4a8528963ae8c4a7bf5f6",
+    "campaign_Nyanza_PrEP_202301_mult_parters_higher_adherence.json": "f19c57028e2878f35f077217b448969bd2bf16b9e2663f730582053b938c8cd5",
+    "campaign_Nyanza_PrEP_202301_mult_parters_lower_adherence.json": "3154d0217ac4e951f20d67180fce11b4d3e85fc607ada4cd79ad3f2a9031de41"
+  },
+  "important_note": "The output campaigns retain 0.5 as the template scale-up target, copied from the supplied fast/slow campaigns. When generating individual simulation scenarios, replace the nonzero scale-up values with each desired PrEP coverage target."
+}

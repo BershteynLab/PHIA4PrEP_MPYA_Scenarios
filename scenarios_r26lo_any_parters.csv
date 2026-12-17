@@ -1,0 +1,4 @@
+Scenario,Campaign,Values__KP__PrEP_Scale_4_Values
+PrEP_50p,campaign_Nyanza_PrEP_202301_any_parters.json,"[0.0, 0.5, 0.5]"
+PrEP_60p,campaign_Nyanza_PrEP_202301_any_parters.json,"[0.0, 0.6, 0.6]"
+PrEP_70p,campaign_Nyanza_PrEP_202301_any_parters.json,"[0.0, 0.7, 0.7]"

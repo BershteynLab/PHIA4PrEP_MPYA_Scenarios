@@ -1,0 +1,11 @@
+# simulation run artifacts
+output_*/
+all_sensitivity/
+logs/
+
+# regenerated at runtime
+resampled_parameter_sets_roulette.csv
+
+# python
+__pycache__/
+*.pyc

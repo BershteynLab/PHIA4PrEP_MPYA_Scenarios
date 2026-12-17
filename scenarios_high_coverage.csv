@@ -1,0 +1,11 @@
+Scenario,Campaign,Values__KP__PrEP_Scale_4_Values
+PrEP_low_60p,campaign_Nyanza_PrEP_202301_low.json,"[0.0, 0.6, 0.6]"
+PrEP_low_70p,campaign_Nyanza_PrEP_202301_low.json,"[0.0, 0.7, 0.7]"
+PrEP_low_80p,campaign_Nyanza_PrEP_202301_low.json,"[0.0, 0.8, 0.8]"
+PrEP_low_90p,campaign_Nyanza_PrEP_202301_low.json,"[0.0, 0.9, 0.9]"
+PrEP_low_100p,campaign_Nyanza_PrEP_202301_low.json,"[0.0, 1.0, 1.0]"
+PrEP_high_60p,campaign_Nyanza_PrEP_202301_high.json,"[0.0, 0.6, 0.6]"
+PrEP_high_70p,campaign_Nyanza_PrEP_202301_high.json,"[0.0, 0.7, 0.7]"
+PrEP_high_80p,campaign_Nyanza_PrEP_202301_high.json,"[0.0, 0.8, 0.8]"
+PrEP_high_90p,campaign_Nyanza_PrEP_202301_high.json,"[0.0, 0.9, 0.9]"
+PrEP_high_100p,campaign_Nyanza_PrEP_202301_high.json,"[0.0, 1.0, 1.0]"
