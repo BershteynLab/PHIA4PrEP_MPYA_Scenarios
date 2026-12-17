@@ -9,10 +9,9 @@
 #   align_high (k~0.20) -> ~10.2-14.2% CTL  (target was <=16.3%)
 #   align_low  (k~0.30) -> ~15.1-21.1% CTL  (target was <=24.1%)
 #
-# Uses the SAME 125 seeds as batch A (resampled_parameter_sets_125.csv) so the
-# new arms pair seed-for-seed with the existing output_r26_* / output_2026_12_04_*
-# 80/90/100% arms. Output dirs output_r26lo_<key> are kept separate; the
-# analysis script pools them with the existing arms by (TPI,REP).
+# Uses the full 250-set of calibrated parameter sets
+# (resampled_parameter_sets.csv). Output dirs output_r26lo_<key> are kept
+# separate; the analysis script pools them with the existing arms by (TPI,REP).
 #
 # Usage:
 #   bash slurm_scripts/run_r26lo_lower_arms.slurm
@@ -23,7 +22,7 @@ set -euo pipefail
 # PROJECT_DIR defaults to the repo root (parent of this script's directory).
 PROJECT_DIR="${PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 RUN_SCRIPT="$PROJECT_DIR/slurm_scripts/run_scenario_one.slurm"
-PARAM_SETS="${PARAM_SETS:-resampled_parameter_sets_125.csv}"
+PARAM_SETS="${PARAM_SETS:-resampled_parameter_sets.csv}"
 DRY_RUN="${DRY_RUN:-0}"
 SUITE_NAME="${SUITE_NAME:-202406_Nyanza_PHIA4PrEP_lo}"
 
@@ -31,10 +30,10 @@ cd "$PROJECT_DIR"
 
 # table | output-dir
 RUNS_DEFAULT="
-scenarios_r26lo_eff_high.csv|output_r26lo_eff_high
-scenarios_r26lo_scale_slow.csv|output_r26lo_scale_slow
-scenarios_r26lo_align_high.csv|output_r26lo_align_high
-scenarios_r26lo_align_low.csv|output_r26lo_align_low
+scenarios/scenarios_r26lo_eff_high.csv|output_r26lo_eff_high
+scenarios/scenarios_r26lo_scale_slow.csv|output_r26lo_scale_slow
+scenarios/scenarios_r26lo_align_high.csv|output_r26lo_align_high
+scenarios/scenarios_r26lo_align_low.csv|output_r26lo_align_low
 "
 RUNS="${RUNS_OVERRIDE:-$RUNS_DEFAULT}"
 
@@ -42,7 +41,7 @@ if [ ! -f "$PARAM_SETS" ]; then
     echo "ERROR: parameter set file '$PARAM_SETS' not found" >&2
     exit 1
 fi
-echo "parameter sets : $PARAM_SETS ($(($(wc -l < "$PARAM_SETS") - 1)) rows)"
+echo "parameter sets : $PARAM_SETS ($(($(awk 'END{print NR}' "$PARAM_SETS") - 1)) rows)"
 
 echo "=== submitting $(echo "$RUNS" | grep -c '|') lower-arm runs (parallel) ==="
 submitted=0

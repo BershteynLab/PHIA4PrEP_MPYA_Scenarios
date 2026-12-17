@@ -24,11 +24,11 @@ DRY_RUN="${DRY_RUN:-0}"
 
 # The five analyses that currently only have 40p/90p and need a full grid.
 # Order = execution order. Edit to reorder or subset.
-RUNS_DEFAULT="scenarios_full_higher_adherence.csv \
-scenarios_full_lower_adherence.csv \
-scenarios_full_eff_high.csv \
-scenarios_full_eff_low.csv \
-scenarios_full_6mo_disc.csv"
+RUNS_DEFAULT="scenarios/scenarios_full_higher_adherence.csv \
+scenarios/scenarios_full_lower_adherence.csv \
+scenarios/scenarios_full_eff_high.csv \
+scenarios/scenarios_full_eff_low.csv \
+scenarios/scenarios_full_6mo_disc.csv"
 RUNS="${RUNS:-$RUNS_DEFAULT}"
 
 cd "$PROJECT_DIR"

@@ -35,7 +35,7 @@ python run_scenarios.py \
     --resample-method provided \
     --samples resampled_parameter_sets.csv \
     --output-dir "all_sensitivity" \
-    --table scenarios_partners.csv \
+    --table scenarios/scenarios_partners.csv \
     --nsamples 250 \
     --suite-name 202406_Nyanza_PHIA4PrEP \
     -id "$SUITE_ID"

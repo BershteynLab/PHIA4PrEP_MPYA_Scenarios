@@ -11,9 +11,9 @@
 # partition set in simtools.ini (cpu_short).
 #
 # Usage (normally called by the cascade launcher, not directly):
-#   SCENARIO_TABLE=scenarios_full_eff_high.csv sbatch run_scenario_one.slurm
+#   SCENARIO_TABLE=scenarios/scenarios_full_eff_high.csv sbatch run_scenario_one.slurm
 #
-# sbatch --export=ALL,SCENARIO_TABLE=scenarios_full_eff_high.csv run_scenario_one.slurm
+# sbatch --export=ALL,SCENARIO_TABLE=scenarios/scenarios_full_eff_high.csv run_scenario_one.slurm
 
 #SBATCH --job-name=nyanza_full_grid
 # NOTE: log paths are relative to the submission directory; run `mkdir -p logs`
@@ -30,7 +30,7 @@ set -euo pipefail
 # ---- parameters (override with --export=ALL,VAR=value) ---------------------
 # PROJECT_DIR defaults to the repo root (parent of this script's directory).
 PROJECT_DIR="${PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-SCENARIO_TABLE="${SCENARIO_TABLE:?SCENARIO_TABLE must be set (e.g. scenarios_full_eff_high.csv)}"
+SCENARIO_TABLE="${SCENARIO_TABLE:?SCENARIO_TABLE must be set (e.g. scenarios/scenarios_full_eff_high.csv)}"
 SUITE_NAME="${SUITE_NAME:-202406_Nyanza_PHIA4PrEP}"
 NSAMPLES="${NSAMPLES:-250}"
 PARAM_SETS="${PARAM_SETS:-resampled_parameter_sets.csv}"
@@ -62,7 +62,7 @@ echo "=== $(date) ==="
 echo "SCENARIO_TABLE = $SCENARIO_TABLE"
 echo "OUTPUT_DIR     = $OUTPUT_DIR"
 echo "SUITE_NAME     = $SUITE_NAME"
-echo "rows in table  = $(($(wc -l < "$SCENARIO_TABLE") - 1))"
+echo "rows in table  = $(($(awk 'END{print NR}' "$SCENARIO_TABLE") - 1))"
 
 # ---- run (submits 250-task arrays per row, throttled internally; auto-downloads)
 python run_scenarios.py \

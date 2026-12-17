@@ -11,6 +11,7 @@ Grid matches the main analysis: 5,10,20,...,100% (PrEP_NNp, Values [0.0, f, f]).
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(ROOT, "scenarios")
 GRID = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 
 # campaign json stem -> output table filename
@@ -41,7 +42,8 @@ for stem, fname in CAMPAIGNS.items():
     lines = [HEADER]
     for cov in GRID:
         lines.append(f"PrEP_{cov}p,{stem}.json,{fmt(cov)}")
-    path = os.path.join(ROOT, fname)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    path = os.path.join(OUT_DIR, fname)
     with open(path, "w") as fh:
         fh.write("\n".join(lines) + "\n")
-    print(f"wrote {fname}  ({len(GRID)} rows, campaign {stem})")
+    print(f"wrote scenarios/{fname}  ({len(GRID)} rows, campaign {stem})")

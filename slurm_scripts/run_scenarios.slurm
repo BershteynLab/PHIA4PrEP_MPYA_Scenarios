@@ -7,7 +7,7 @@
 #
 # Usage:
 #   mkdir -p logs
-#   sbatch --export=ALL,SCENARIO_TABLE=scenarios_slow.csv slurm_scripts/run_scenarios.slurm
+#   sbatch --export=ALL,SCENARIO_TABLE=scenarios/scenarios_slow.csv slurm_scripts/run_scenarios.slurm
 #
 # Override defaults with:
 #   sbatch --export=ALL,SCENARIO_TABLE=...,OUTPUT_DIR=...,SUITE_NAME=...,NSAMPLES=... \
@@ -29,7 +29,7 @@ set -euo pipefail
 # ---- parameters (override with --export=ALL,VAR=value) ---------------------
 # PROJECT_DIR defaults to the repo root (parent of this script's directory).
 PROJECT_DIR="${PROJECT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-SCENARIO_TABLE="${SCENARIO_TABLE:-scenarios_slow.csv}"
+SCENARIO_TABLE="${SCENARIO_TABLE:-scenarios/scenarios_slow.csv}"
 SUITE_NAME="${SUITE_NAME:-202406_Nyanza_PHIA4PrEP}"
 NSAMPLES="${NSAMPLES:-250}"
 PARAM_SETS="${PARAM_SETS:-resampled_parameter_sets.csv}"

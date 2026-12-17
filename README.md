@@ -37,17 +37,16 @@ tables, and the Python/SLURM run scripts.
 ├── composite_campaigns/              # Pre-built optimistic/pessimistic campaign JSONs + build manifest
 │
 ├── resampled_parameter_sets.csv      # 250 calibrated parameter sets (primary seed set)
-├── resampled_parameter_sets_125.csv  # First 125-seed batch
-├── resampled_parameter_sets_125b.csv # Complementary 125-seed batch
 ├── paramsets_validate.csv            # Small validation seed set
 │
-├── scenarios*.csv                    # Scenario tables (one row = one experiment/coverage level)
+├── scenarios/                        # Scenario tables (one row = one experiment/coverage level)
+│   └── scenarios*.csv
 │
 └── slurm_scripts/
     ├── run_scenarios.slurm           # Generic single-table run (sbatch)
     ├── run_scenario_one.slurm        # One full-grid analysis (11 coverages), auto-downloads
     ├── cascade_full_grids.slurm      # Chains several full-grid runs via afterok dependencies
-    ├── run_r26b_seeds.slurm          # Batch launcher for the 125b seed set (7 scenarios, parallel)
+    ├── run_r26b_seeds.slurm          # Batch launcher (7 scenarios, parallel, 250 seeds)
     ├── run_r26lo_lower_arms.slurm    # Batch launcher for lower-coverage arms (4 scenarios)
     └── download_scenarios.slurm      # Re-download results for an existing suite id
 ```
@@ -132,14 +131,14 @@ cd /path/to/this/repo
 mkdir -p logs
 
 # Edit partition/time in the script if needed, then:
-sbatch --export=ALL,SCENARIO_TABLE=scenarios_slow.csv slurm_scripts/run_scenarios.slurm
+sbatch --export=ALL,SCENARIO_TABLE=scenarios/scenarios_slow.csv slurm_scripts/run_scenarios.slurm
 ```
 
 Useful overridable variables (pass via `--export=ALL,VAR=value`):
 
 | Variable | Default | Meaning |
 | -------- | ------- | ------- |
-| `SCENARIO_TABLE` | `scenarios_slow.csv` | The scenario table to run |
+| `SCENARIO_TABLE` | `scenarios/scenarios_slow.csv` | The scenario table to run |
 | `OUTPUT_DIR` | `output_<timestamp>` | Where downloaded report CSVs go |
 | `SUITE_NAME` | `202406_Nyanza_PHIA4PrEP` | SLURM/simtools suite name |
 | `NSAMPLES` | `250` | Number of parameter sets |
@@ -152,7 +151,7 @@ Useful overridable variables (pass via `--export=ALL,VAR=value`):
 
 ```bash
 mkdir -p logs
-sbatch --export=ALL,SCENARIO_TABLE=scenarios_full_eff_high.csv \
+sbatch --export=ALL,SCENARIO_TABLE=scenarios/scenarios_full_eff_high.csv \
        slurm_scripts/run_scenario_one.slurm
 ```
 
@@ -166,14 +165,14 @@ a time:
 ```bash
 DRY_RUN=1 bash slurm_scripts/cascade_full_grids.slurm   # preview
 bash slurm_scripts/cascade_full_grids.slurm             # submit the chain
-# subset/reorder:  RUNS="a.csv b.csv" bash slurm_scripts/cascade_full_grids.slurm
+# subset/reorder:  RUNS="scenarios/a.csv scenarios/b.csv" bash slurm_scripts/cascade_full_grids.slurm
 ```
 
 ### 4.4 Batch launchers (multi-scenario, parallel)
 
 ```bash
 DRY_RUN=1 bash slurm_scripts/run_r26b_seeds.slurm        # preview
-bash slurm_scripts/run_r26b_seeds.slurm                  # 125b seeds × 7 scenarios
+bash slurm_scripts/run_r26b_seeds.slurm                  # 250 seeds × 7 scenarios
 bash slurm_scripts/run_r26lo_lower_arms.slurm            # lower-coverage arms × 4 scenarios
 ```
 
@@ -195,7 +194,7 @@ python run_scenarios.py \
     --resample-method provided \
     --samples resampled_parameter_sets.csv \
     --output-dir output_manual \
-    --table scenarios_slow.csv \
+    --table scenarios/scenarios_slow.csv \
     --nsamples 250 \
     --suite-name my_suite
 ```
